@@ -1,0 +1,306 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,microtype}
+\usepackage[top=0.87in,bottom=0.85in,left=0.91in,right=0.91in]{geometry}
+\usepackage{xcolor,fancyhdr,hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\definecolor{ink}{HTML}{192E3B}
+\definecolor{teal}{HTML}{155E63}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={ProofFactory},pdftitle={Universal local encodability in dimension 5 by 3},pdfsubject={Icosahedral rotations and orthonormal bases with prescribed Schmidt spectra}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{teal}UNIVERSAL LOCAL ENCODABILITY}
+\fancyhead[R]{\small\color{ink}The $5\times3$ case}
+\fancyfoot[L]{\footnotesize\color{ink}ProofFactory\quad $\cdot$\quad 27 November 2026}
+\fancyfoot[R]{\small\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\C}{\mathbb C}\newcommand{\T}{\mathbb T}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\id}{\mathrm I}\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\heading}[2]{\pdfbookmark[1]{#2}{#1}\vspace{2pt}{\large\bfseries\color{teal}#2}\par}
+\newcommand{\subhead}[1]{\medskip{\bfseries #1}\par}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+\begin{document}
+{\LARGE\bfseries\color{ink} Universal local encodability in dimension $5\times3$}\par
+{\large An icosahedral construction for every Schmidt spectrum}\par
+{\large ProofFactory}\par
+\medskip
+\begin{abstract}\noindent
+Every normalized complex $5\times3$ matrix belongs to a Hilbert--Schmidt orthonormal basis of fifteen matrices with its singular values. We extend a tetrahedral basis for spin two to a bipartite orbit of the icosahedral rotation group. Four commuting projections deform a product seed while preserving orthogonality of its fifteen translates. Two complex amplitudes determine the Schmidt spectrum of the deformed seed. We prove that their moduli cover a closed rectangle containing every ordered target, including the rank-deficient boundary. Together with Theorem IV.3 of Eisfeld, Kampermann and Wyderka, this establishes universal local encodability for every finite $d\times3$ system with $d\ge2$.
+\end{abstract}
+
+\heading{intro}{1. The prescribed-spectrum problem}
+
+\textbf{Theorem.} For every $M\in\C^{5\times3}$ with $\tr(M^*M)=1$, there are $15$ Hilbert--Schmidt orthonormal matrices of the form $U_k M V_k^*$, $U_k\in U(5)$, $V_k\in U(3)$. One of these matrices equals $M$.
+
+Write $\lambda_1\geq\lambda_2\geq\lambda_3\geq0$ for the squared singular values of $M$, so $\sum_i\lambda_i=1$. Fix a vectorization of $5\times3$ matrices preserving the Hilbert--Schmidt inner product $\inner{A}{B}=\tr(A^*B)$. The unrestricted question is equivalent to finding $Q\in U(15)$ whose columns reshape to matrices $A_k$ with
+\[
+ \tr((A_k^*A_k)^2)=\sum_i\lambda_i^2,\qquad
+ \det(A_k^*A_k)=\lambda_1\lambda_2\lambda_3.
+\]
+Column normalization gives $\tr(A_k^*A_k)=1$. These three invariants fix every coefficient of the characteristic polynomial. The singular value decomposition identifies all matrices with these singular values as a single two-sided unitary orbit, including at repeated or zero singular values.
+
+Eisfeld, Kampermann and Wyderka prove the $d\times3$ assertion for every integer $d\ge2$ except $5$ \cite[Theorem IV.3]{EKW}. This includes $d=2$ by interchanging the factors in the $3\times2$ result. Their Propositions IV.1 and IV.2(c,d) identify a restriction of the abelian encoding-group method at $5\times3$. Here the fifteen labels are cosets in a nonabelian group of order sixty. On the left factor we use Zimba's five orthogonal spin-two rays \cite[Sec.~3.B]{Zimba}.
+
+Under vectorization $S\otimes T$ acts on coefficient matrices by $A\mapsto SAT^T$. Since $T^T$ ranges over all right unitaries, the matrix and bipartite formulations agree. Sections 2--3 construct a family whose seed has three mutually orthogonal columns. Sections 4--5 prove spectral coverage. Section 6 transports the whole basis so that its identity representative equals the prescribed input.
+\newpage
+
+\heading{orbit}{2. Fifteen orthonormal local translates}
+
+Use $W=\{X\in\C^{3\times3}: X^T=X,\ \tr X=0\}$ as the five-dimensional factor, with its Hilbert--Schmidt inner product. For a real rotation $g$, set $L(g)X=gXg^T$ and $\rho(g)=L(g)\otimes g$ on $W\otimes\C^3$. Both actions are unitary. Put $\phi=(1+\sqrt5)/2$. Let $Ce_x=e_y,\ Ce_y=e_z,\ Ce_z=e_x$, and let $H$ consist of the four diagonal sign matrices of determinant one. Define
+\[
+ F=\frac12\begin{pmatrix}
+ \phi-1&-\phi&1\\ \phi&1&\phi-1\\ -1&\phi-1&\phi
+ \end{pmatrix},\qquad
+ G=\{F^k C^\ell h:0\le k<5,\ 0\le\ell<3,\ h\in H\}.
+\]
+The cyclic permutations of $(0,\pm1,\pm\phi)$ give twelve vertices of a regular icosahedron. The group $T_0=\langle C,H\rangle$ has order twelve, preserves those vertices and acts transitively on them. The matrix $F$ is a rotation fixing $(0,1,\phi)$. It cycles the five neighbors of this vertex in the order
+\[
+ (1,\phi,0),\quad(-1,\phi,0),\quad(-\phi,0,1),\quad
+ (0,-1,\phi),\quad(\phi,0,1).
+\]
+The two axial vertices, the five listed neighbors and their antipodes exhaust the vertex set. Thus $F$ has order five and preserves the solid. The five cosets $F^kT_0$ are distinct since $5$ is coprime to $12$. A rotation is determined by the images of a vertex and one neighbor, giving at most $12\cdot5$ choices. Hence $G$ is the full rotation group. The $F^k C^\ell$ represent the fifteen left cosets of $H$.
+
+\subhead{The spin-two basis}
+Set $\omega=e^{2\pi i/3}$, $D=\diag(1,\omega,\omega^2)/\sqrt3$ and $v=D\otimes e_z$. The five lines spanned by $F^k D(F^k)^T$ realize Zimba's tetrahedral spin-two basis. Zimba constructs five mutually orthogonal rays by successive $2\pi/5$ rotations about a face axis of the dual dodecahedron \cite[Sec.~3.B, p.~148 and Fig.~2]{Zimba}. A later explicit description appears in \cite[Sec.~4.3]{RBZ}.
+
+To see the identification, $W$ is the spin-two representation on traceless symmetric tensors, and $T_0$ preserves the line of $D$. In the Majorana representation its equivariant constellation is a multiset of four points on the sphere. A point stabilizer in $T_0$ has order at most three, so its smallest orbits have four points. The constellation is one such orbit, the vertices of a tetrahedron or its dual. This identifies the fivefold orbit up to rotation, phase and the choice of the antipodal compound.
+
+We check orthonormality directly. For a fixed $k$, the three vectors on the right factor are orthonormal. On the left factor $CDC^T=\omega^2D$. For $r=1,2,3,4$ the entrywise squares of $F^r$ have sum one on each of the three cyclic diagonals. Indeed, on each cyclic diagonal of $2F$ and $2F^2$, the absolute entries are $1,\phi,\phi-1$ in some order, with squared sum $4$. Transposition covers $F^3,F^4$. Hence
+\[
+ \inner{D}{F^rD(F^r)^T}
+ =\frac13\sum_{i,j=0}^2(F^r)_{ij}^2\omega^{j-i}
+ =\frac{1+\omega+\omega^2}{3}=0.
+\]
+Thus the fifteen chosen representatives are orthonormal. Since $\rho(h)v=h_{zz}v$, the ray stabilizer is $H$ and the vector stabilizer has order two. The full vector orbit consists of thirty vectors in opposite pairs. The basis uses exactly one representative of each ray.
+
+\newpage
+\heading{projections}{2.1. The commuting projections}
+For each index $r$ in the following table define $f_r(g)=d_r\chi_r(\tr g)$ and $P_r=60^{-1}\sum_{g\in G}f_r(g)\rho(g)$.
+\begin{center}\small
+\begin{tabular}{ccrrrrr}\toprule
+$r$ & $d_r$ & $3$ & $-1$ & $0$ & $\phi$ & $1-\phi$ \\ \midrule
+0&1&1&1&1&1&1\\
+1&3&3&$-1$&0&$\phi$&$1-\phi$\\
+2&3&3&$-1$&0&$1-\phi$&$\phi$\\
+3&4&4&0&1&$-1$&$-1$\\
+4&5&5&1&$-1$&0&0\\ \midrule
+\multicolumn{2}{l}{Class size}&1&15&20&12&12\\ \bottomrule
+\end{tabular}
+\end{center}
+The table gives the central idempotents of this finite group. Explicitly,
+\[
+ \sum_{r=0}^4 f_r(g)=60\,\mathbf 1_{g=\id},\qquad
+ \sum_{xy=g} f_r(x)f_s(y)=60\,\delta_{rs}f_r(g).
+ \tag{1}
+\]
+These are finite arithmetic identities in $\mathbb Q(\sqrt5)$. A direct check sums $f_r(x)f_s(y)$ into the entry indexed by the matrix $xy$ for each ordered pair from the displayed list. The same identities follow from character orthogonality for the rotation group $A_5$.
+
+The ranks can be obtained from the table as well. At $t=\tr g$, the eigenvalues of $g$ give $\tr(g^2)=t^2-2t$. Taking the symmetric square and subtracting the scalar line gives $\tr L(g)=t^2-t-1$. Thus $\tr\rho(g)=t(t^2-t-1)$, with values $(15,-1,0,0,0)$ on the five classes. The class-size weighted sum $60^{-1}\sum_g f_r(g)\tr\rho(g)$ gives
+\[
+ \bigl(\operatorname{rank}P_0,\ldots,\operatorname{rank}P_4\bigr)=(0,3,3,4,5).
+\]
+
+\subhead{A deformation with a fixed set of local encoders}
+Trace is constant on conjugacy classes and $\tr(g^{-1})=\tr(g)$, so all $P_r$ commute with $\rho(G)$ and are self-adjoint. Equation (1) gives $P_rP_s=\delta_{rs}P_r$ and $\sum_rP_r=I$. Consequently for $|t_r|=1$ the operator
+\[
+ U(t)=P_0+\sum_{r=1}^4 t_rP_r
+\]
+is unitary. It can entangle the seed. The fifteen operators applied to the selected seed are local, and satisfy
+\[
+ \rho(F^k C^\ell)U(t)v=U(t)\rho(F^k C^\ell)v.
+\]
+The right-hand sides form an orthonormal basis. Since $U(t)$ commutes with the group and is invertible, the line and vector stabilizers also persist. The remaining question is which singular values the deformed seed can realize.
+\newpage
+
+\heading{phases}{3. Four phases determine the spectrum}
+
+Each projected seed $P_rv$ transforms under $H$ by the sign $h_{zz}$. Write a tensor as three columns in $W$. Its $x$ column then has $H$-character $h_{xx}h_{zz}$, hence lies on $S_{xz}=(E_{xz}+E_{zx})/\sqrt2$. The $y$ column lies on $S_{yz}$, and the $z$ column is traceless diagonal. These three spaces are mutually orthogonal. Therefore if $a,b$ are the coordinates on $S_{xz}\otimes e_x$ and $S_{yz}\otimes e_y$, the unordered squared singular values are
+\[
+ |a|^2,\quad |b|^2,\quad 1-|a|^2-|b|^2. \tag{2}
+\]
+Define the six positive numbers
+\[
+ p=\frac{\sqrt6}{10},\quad q=\frac{1+\sqrt5}{10},\quad
+ m=\frac{\sqrt5-1}{10},\quad u=\frac{3-\sqrt5}{15},\quad
+ n=\frac{3+\sqrt5}{15},\quad h=\frac{\sqrt2}{6}.
+\]
+After independent changes of phase variables, the possible $(a,b)$ are
+\begin{align}
+ a&=p z_1+q z_2+u z_3+h z_4,\nonumber\\
+ b&=p z_1-m z_2+n z_3-h z_4,\qquad z_r\in\T=\{z:|z|=1\}.\tag{3}
+\end{align}
+ To verify the coefficients, let $c_{rj}$ be the $j$ coordinate of $P_rv$, $j=x,y$. With $x,y,z$ indexed by $0,1,2$ in the sum,
+\[
+ c_{rj}=\frac{\sqrt{2/3}}{60}\sum_{g\in G} f_r(g)g_{jz}
+             \sum_{i=0}^2g_{ji}g_{zi}\omega^i .
+ \tag{4}
+\]
+Expanding the three terms and using $\omega^2=-1-\omega$ gives
+\begin{center}
+\begin{tabular}{crrr}\toprule
+$r$&$|c_{rx}|^2$&$\bar c_{rx} c_{ry}$&$|c_{ry}|^2$\\\midrule
+1&$p^2$&$p^2$&$p^2$\\
+2&$q^2$&$-qm$&$m^2$\\
+3&$u^2$&$un$&$n^2$\\
+4&$h^2$&$-h^2$&$h^2$\\\bottomrule
+\end{tabular}
+\end{center}
+Equation (4) follows directly by taking the $jz$ entry of $gDg^T$ and the $j$ entry of $ge_z$. The appendix gives the unrephased values of the sums and an independent four-dimensional calculation. Each coordinate pair has the indicated real representative up to one common unit phase. Those four phases can be absorbed into the $t_r$, giving (3). The initial product seed gives a point with $a=b=0$.
+
+\newpage
+\heading{levels}{4. Connectedness at a fixed first length}
+
+\textbf{Coverage lemma.} The image of (3) under $(a,b)\mapsto(|a|,|b|)$ contains
+\[
+ [0,1/\sqrt3]\ \times\ [0,1/\sqrt2].\tag{5}
+\]
+We begin with a fixed $R\in[0,1/\sqrt3]$. Common rotation or reflection of all four complex units preserves $|a|$ and $|b|$. We will prove the level $|a|=R$ is path connected after identifying configurations related by these two operations.
+
+Write $x=|pz_1+qz_2|$ and $y=|uz_3+hz_4|$. Two prescribed segment lengths have every resultant length between their difference and their sum. Thus the possible $(x,y)$ form the closed convex polygon
+\[
+ A\le x\le B,\quad E\le y\le J,\quad |x-y|\le R\le x+y,
+\]
+where $A=q-p$, $B=q+p$, $E=h-u$, $J=h+u$. We have
+\[
+ 0<A<E<J<B,\quad A+E<B-E,\quad B+J>1/\sqrt3.\tag{6}
+\]
+The following strict bounds use exact rationals.
+\[
+ \begin{array}{c|rrrrrr}
+ &p&q&m&u&n&h\\\hline
+ 1000\times\text{lower bound}&244&323&123&50&349&235\\
+ 1000\times\text{upper bound}&245&324&124&51&350&236
+ \end{array}
+\]
+They follow by squaring positive endpoints for the radicals. They imply (6).
+
+For $R>0$ rotate the total resultant to $R$ on the real axis. To construct the partial sums, put
+\[
+ c=(R^2+x^2-y^2)/(2R),\qquad X=c+i\sigma_0\sqrt{x^2-c^2},\qquad Y=R-X .
+\]
+For example $pz_1=(X/x)(u_1+i\sigma_1\sqrt{p^2-u_1^2})$, with $u_1=(x^2+p^2-q^2)/(2x)$ and $qz_2=X-pz_1$. Split $Y$ in the same way with a sign $\sigma_2$. The signs $\sigma_0,\sigma_1,\sigma_2\in\{-1,1\}$ describe every assembly. For each fixed sign triple this assembly depends continuously on $(x,y)$, including at degeneracy, by the cosine rule. All denominators use positive lengths. Each sheet is therefore path connected, and reflections identify all three signs with their opposites.
+
+The second constituent triangle can degenerate for every $R$. Take $y=J$. As $x$ varies in $[A,B]$ and the joining angle varies in $[0,\pi]$, the attainable lengths form an interval containing $0$ (take $x=J$) and $B+J$. This lets the sign of the second triangle flip. The joining triangle can also degenerate. The values of $|x-y|$ include $[0,B-E]$, and the values of $x+y$ fill $[A+E,B+J]$. By (6) their union includes every required $R$. Its sign can therefore flip as well.
+
+Flipping either of these two signs and reversing all three generates all eight sign triples. The sheets thus yield a path-connected quotient. If $R=0$, the two resultants point oppositely with common length $x=y\in[E,J]$. Only the two internal signs remain. At $y=J$ the second sign can flip, and reflection reverses both. At zero the first internal triangle never degenerates since $[E,J]\subset(A,B)$. The signed area cannot change sign along a path before reflection. Conjugation identifies those signs and preserves $|b|$. On each quotient level, $|b|$ is continuous and its image is an interval.
+\newpage
+
+\heading{endpoints}{5. Endpoints on each level}
+
+\textbf{A point with $b=0$.} The equation $b=0$ is $pz_1+nz_3=mz_2+hz_4$. The common length ranges over $[h-m,h+m]$, strictly inside $[n-p,n+p]$. Once the common direction is fixed, the two triangles have two orientation choices each. At an endpoint the $(m,h)$ choice can flip, and reflection reverses both. The quotient of this zero set is therefore path connected. It contains the product seed with $a=0$. One can also check this common zero directly in (3) by taking
+\[
+ z_2=(1+i\sqrt{15})/4,\quad z_3=1,\quad
+ z_1=-(z_2+2)/\sqrt6,\quad z_4=(2-3z_2)/\sqrt{10}.
+\]
+All four moduli equal one and substitution gives $a+b=a-b=0$.
+
+Also set $z_2=z_4=1$ and take $pz_1+nz_3=m+h$. The preceding length inequalities ensure feasibility. Then
+\[
+ |a|=|q+m+2h+(u-n)z_3|\ge q+m+2h-(n-u)>0.60>1/\sqrt3.
+\]
+The last bounds follow directly from the rational table. Continuity along the zero set supplies a point with $b=0$ for every required $|a|=R$.
+
+\textbf{A point with $|b|\ge 1/\sqrt2$.} Put $R_0=q+h-p-u$, strictly between $0$ and $1/\sqrt3$. For $0\le R\le R_0$ take $z_1=z_3=1$. We can choose $qz_2+hz_4=-t$, where $t=p+u+R$, since $q-h<p+u\le t\le q+h$. This gives $a=-R$. The cosine rule gives
+\[
+ \Rea b=p+n+\frac{(1+m/q)t}{2}
+                -\frac{(1-m/q)(q^2-h^2)}{2t}.
+\]
+Here $m<q$ and $h<q$, so this expression increases with $t$. From the rational table $t>.294$, $m/q>.379$, $p+n>.593$ and $q^2-h^2<.050$. Thus
+\[
+ \Rea b>.593+\frac{1.379\cdot .294}{2}
+                      -\frac{.621\cdot .050}{2\cdot .294}>.74>1/\sqrt2.
+\]
+
+For $R_0\le R\le1/\sqrt3$ take $z_2=z_4=-1$, $z_3=1$ and vary $z_1$. Set $L=q+h-u$ and $N=m+n+h$. Then $a=pz_1-L$, $b=pz_1+N$, and $|a|$ ranges from $L-p=R_0$ to $L+p>1/\sqrt3$. Eliminating $\Rea z_1$ gives
+\[
+ |b|^2=p^2+N^2+(N/L)(p^2+L^2-R^2).
+\]
+Indeed $.507<L<.510$, $.707<N<.710$ and $p^2=.06$. These imply $p^2+L^2-R^2>-.017$ and $N/L<1.401$. It follows that
+\[
+ |b|^2>.06+.707^2-1.401\cdot .017>.53>1/2 .
+\]
+
+On every fixed-$R$ level, the continuous image under $|b|$ contains both zero and a value greater than $1/\sqrt2$. Section 4 proves that it contains everything between them. This proves (5), including its boundary. All terminating decimals above denote exact rationals.
+\newpage
+
+\heading{conclusion}{6. Returning to the input matrix}
+
+For the given ordered probabilities take $|a|=\sqrt{\lambda_3}$ and $|b|=\sqrt{\lambda_2}$. Since $\lambda_3\le1/3$ and $\lambda_2\le1/2$, (5) applies. Formula (2) then gives the three probabilities $\lambda_3,\lambda_2,\lambda_1$. All fifteen orthonormal translates of $U(t)v$ share this spectrum. Let $S$ be the seed matrix. Choose full singular value decompositions $S=U_S\Sigma V_S^*$ and $M=U_M\Sigma V_M^*$ with the same ordered rectangular diagonal. Apply the common map
+\[
+ X\longmapsto U_M U_S^* X V_S V_M^*
+\]
+to the entire basis. It preserves inner products, sends the identity representative to $M$ and keeps all matrices in its two-sided orbit. The same map works for zero or repeated singular values.~$\square$
+
+\subhead{Selecting the phases for an algebraic input}
+For squared singular values that are real algebraic numbers, (3) reduces basis construction to a feasible real polynomial system. Set $z_4=1$ by a common phase, write $z_j=x_j+i y_j$ for $j=1,2,3$, and impose the three circle equations and the two equations $|a|^2=\lambda_3$, $|b|^2=\lambda_2$. The transfer principle for real closed fields gives a real algebraic sample point even on the boundary. To undo the fixed phases of (3), put $t_r=z_r\overline{c_{rx}}/|c_{rx}|$, where the nonzero $c_{rx}$ are given in (4). The existence proof applies to all real inputs and requires no sample-point computation.
+
+\subhead{Independent boundary checks and the published obstruction}
+Matrix units realize the product spectrum. The rectangular Bell family realizes $(1/3,1/3,1/3)$. With $a\in\mathbb Z_5$, $b\in\mathbb Z_3$, its matrices are
+\[
+ 3^{-1/2}\sum_{j=0}^2\omega^{bj}|a+j\bmod5\rangle\langle j|.
+\]
+Their columns are orthogonal, disjoint offsets have disjoint supports, and the remaining inner products are Fourier sums. For $(t,1-t,0)$ one can instead place a known $3\times3$ orbit basis in the first three rows and a $2\times3$ basis in the last two. For the latter, in each pair $E=|0\rangle\langle j|$, $F'=|1\rangle\langle j+1\bmod3|$ take $\sqrt t\,E+\sqrt{1-t}\,F'$ and $\sqrt{1-t}\,E-\sqrt t\,F'$. This gives nine plus six orthogonal matrices.
+
+In the setting of Propositions IV.1--IV.2 of \cite{EKW}, the fifteen-element group acts with its regular character. Fourier inversion forces a seed with entry magnitudes $1/\sqrt{15}$ in the common eigenbasis. The eigenbasis can be chosen as a product basis. Indeed, if two commuting tensor products have local commutator phases $z,z^{-1}$, determinants give $z^5=z^3=1$. For a flat seed of squared singular spectrum $(1/2,1/2,0)$, its right Gram matrix is $(I-ww^*)/2$ for a unit $w$. Diagonal entries $1/3$ give $|w_j|=1/\sqrt3$. After rephasing columns, each flat row sums to zero. It lies on one of the two orthogonal rays $(1,\omega,\omega^2)$ and its conjugate. Five equal row weights split between these rays with eigenvalues $k/5$ and $(5-k)/5$, which cannot both be $1/2$. The stabilizer in Section 2 allows the fifteen translates to realize this spectrum.
+
+\subhead{Corollary}
+Every finite $d\times3$ system with $d\ge2$ is universally locally encodable. Apply the theorem above at $d=5$ and Theorem IV.3 of \cite{EKW} at every other $d$.
+
+\newpage
+\heading{appendix}{Appendix. Two ways to check the finite sums}
+
+The following table retains the actual complex coefficients in (4) before any phases are absorbed. Write $480c_{rj}/\sqrt{2/3}=A+B\omega$. The entries are the pairs $(A,B)$ in $\mathbb Z[\phi]^2$.
+\begin{center}\small
+\begin{tabular}{crr}\toprule
+$r$ & $x$ coordinate & $y$ coordinate \\\midrule
+1 & $(-144,-144)$ & $(-144,-144)$\\
+2 & $(48+96\phi,-48+48\phi)$ & $(-48\phi,144-96\phi)$\\
+3 & $(176-96\phi,112-48\phi)$ & $(64+48\phi,80+96\phi)$\\
+4 & $(-80,80)$ & $(80,-80)$\\\bottomrule
+\end{tabular}
+\end{center}
+For fixed $r,j$, form $B_i=\sum_{g\in G}f_r(g)(2g_{jz})(2g_{ji})(2g_{zi})$, $0\le i\le2$. The displayed pair equals $(B_0-B_2,B_1-B_2)$ by $\omega^2=-1-\omega$. For example the two coordinates in row 2 have squared magnitudes $(3+\sqrt5)/50$ and $(3-\sqrt5)/50$, with mixed product $-1/25$. The sum down each column is zero, as it must be for the original product seed.
+
+\subhead{A twelve-term alternative}
+Use the four-dimensional $H$-character space of $v$. Take as an ordered basis the unnormalized symmetric off-diagonal tensors $E_{xz}+E_{zx}$ and $E_{yz}+E_{zy}$ in columns $x,y$, followed by $E_{xx}-E_{zz}$ and $E_{yy}-E_{zz}$ in column $z$. For $K=\sum_{t\in T_0}\rho(tFt^{-1})$, writing $s=\sqrt5$, direct summation gives
+\[
+ 4K=\begin{pmatrix}-2+2s&4s&-8-2s&-7-s\\
+ 4s&6-2s&-3-3s&-6s\\ -6-2s&-4&-4+2s&-3+3s\\
+ -4&2-6s&1+s&4-2s\end{pmatrix}.
+\]
+These twelve rotations form the conjugacy class of $F$ because $T_0$ sends its oriented axis to all twelve vertices. The characteristic polynomial of $K$ is $X(X+3)(X^2-4X-16)$. The class sum acts on the four nontrivial summands by $12\chi_r(\tr F)/d_r$, namely $2+2s,2-2s,-3,0$ in the order of the table. For each eigenvalue $e$, apply the spectral projector
+\[
+ \prod_{e'\ne e}\frac{K-e'I}{e-e'}
+\]
+to $(0,0,1,\omega)^T/\sqrt3$, the coordinates of $v$. Multiplying the first two coordinates by $\sqrt2$ converts them to the unit-tensor convention of Section 3. This yields the same four Gram triples independently.
+
+The archive's standard-library programs implement both routes. The geometric coverage argument uses their exact coefficients and the rational bounds in Sections 4--5.
+
+\newpage
+\heading{provenance}{Verification and provenance}
+
+\subhead{Contributions}
+ProofFactory is the project name. The construction, mathematical argument, verification programs and manuscript were developed by OpenAI Codex (Ultra reasoning). Two separate OpenAI Codex sessions independently audited the preceding manuscript and accepted the argument, including its degenerate cases. The first identified Zimba's prior spin-two construction. The second reconstructed the continuous argument and checked the finite identities independently.
+
+The accompanying archive preserves the original audit records, their checkers, and the exact source version reviewed. The first record includes a local Ed25519 attestation; the second includes a written sign-off and a digest of the reviewed source. Neither record is an external peer review.
+
+\begin{thebibliography}{9}\small
+\bibitem{EKW} J. Eisfeld, H. Kampermann and N. Wyderka,
+\emph{When can local unitaries generate a complete orthogonal basis?}
+\href{https://arxiv.org/abs/2611.16921v1}{arXiv:2611.16921v1 [quant-ph]}, 12 November 2026.
+See \href{https://arxiv.org/html/2611.16921v1#S4}{Theorem IV.3} and
+\href{https://arxiv.org/html/2611.16921v1#A2.SS1}{Appendix B.1}.
+\bibitem{Zimba} J. Zimba,
+\emph{\textquotedblleft Anticoherent\textquotedblright{} Spin States via the Majorana Representation},
+Electronic Journal of Theoretical Physics \textbf{3}, no.~10 (2006), 143--156.
+The construction appears in Sec.~3.B, p.~148, with Figs.~2--3 on p.~155.
+\href{https://www.academia.edu/105232756/Anticoherent_Spin_States_via_the_Majorana_Representation}{Original article}.
+\bibitem{RBZ} M. Rudzi\'nski, A. Burchardt and K. \.Zyczkowski,
+\emph{Orthonormal bases of extreme quantumness},
+\href{https://doi.org/10.22331/q-2024-01-25-1234}{Quantum \textbf{8}, 1234 (2024)}.
+See \href{https://arxiv.org/html/2306.00532v3#S4.SS3}{Sec.~4.3, Eqs.~(25)--(26) and Fig.~7}.
+\end{thebibliography}
+\end{document}
